@@ -1,7 +1,7 @@
 """
 Models for the Airwallex account API.
 """
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, ClassVar
 from datetime import datetime
 from pydantic import Field
 from .base import AirwallexModel
@@ -21,7 +21,7 @@ class AccountBalance(AirwallexModel):
 
 class Account(AirwallexModel):
     """Model for an Airwallex account."""
-    resource_name: str = "accounts"
+    resource_name: ClassVar[str] = "accounts"
     
     id: str = Field(..., description="Unique account ID")
     account_name: str = Field(..., description="Account name")

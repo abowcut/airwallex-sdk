@@ -1,7 +1,7 @@
 """
 Models for the Airwallex financial transaction API.
 """
-from typing import Optional
+from typing import Optional, ClassVar
 from datetime import datetime
 from pydantic import Field
 from .base import AirwallexModel
@@ -9,7 +9,7 @@ from .base import AirwallexModel
 
 class FinancialTransaction(AirwallexModel):
     """Model for an Airwallex financial transaction."""
-    resource_name: str = "financial_transactions"
+    resource_name: ClassVar[str] = "financial_transactions"
     
     id: str = Field(..., description="ID of the transaction")
     amount: float = Field(..., description="Gross amount of the transaction")

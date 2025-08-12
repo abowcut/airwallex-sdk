@@ -1,7 +1,7 @@
 """
 Models for the Airwallex Invoice API.
 """
-from typing import Optional, List, Dict, Any, Union
+from typing import Optional, List, Dict, Any, Union, ClassVar
 from datetime import datetime
 from pydantic import Field, validator
 from .base import AirwallexModel
@@ -48,7 +48,7 @@ class InvoiceItem(AirwallexModel):
 
 class Invoice(AirwallexModel):
     """Model for an Airwallex invoice."""
-    resource_name: str = "invoices"
+    resource_name: ClassVar[str] = "invoices"
     
     id: str = Field(..., description="Unique invoice ID")
     customer_id: str = Field(..., description="ID of the customer who will be charged")

@@ -1,7 +1,7 @@
 """
 Models for the Airwallex Issuing Config API.
 """
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, ClassVar
 from datetime import datetime
 from pydantic import Field
 from .base import AirwallexModel
@@ -46,7 +46,7 @@ class SpendingLimitSettings(AirwallexModel):
 
 class IssuingConfig(AirwallexModel):
     """Model for issuing configuration."""
-    resource_name: str = "issuing/config"
+    resource_name: ClassVar[str] = "issuing/config"
     
     blocked_transaction_usages: Optional[List[TransactionUsage]] = Field(None, description="Blocked transaction usages")
     remote_auth_settings: Optional[RemoteAuthSettings] = Field(None, description="Remote authorization settings")

@@ -1,7 +1,7 @@
 """
 Models for the Airwallex Issuing Digital Wallet Token API.
 """
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, ClassVar
 from datetime import datetime
 from pydantic import Field
 from .base import AirwallexModel
@@ -16,7 +16,7 @@ class RiskInformation(AirwallexModel):
 
 class DigitalWalletToken(AirwallexModel):
     """Model for an Airwallex digital wallet token."""
-    resource_name: str = "issuing/digital_wallet_tokens"
+    resource_name: ClassVar[str] = "issuing/digital_wallet_tokens"
     
     card_id: str = Field(..., description="Unique identifier for card associated with the token")
     cardholder_id: str = Field(..., description="Unique identifier for cardholder associated with the token")

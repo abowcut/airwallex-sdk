@@ -1,7 +1,7 @@
 """
 Models for the Airwallex beneficiary API.
 """
-from typing import Optional, List, Dict, Any, Union
+from typing import Optional, List, Dict, Any, Union, ClassVar
 from datetime import datetime
 from pydantic import Field, EmailStr
 from .base import AirwallexModel
@@ -33,7 +33,7 @@ class Address(AirwallexModel):
 
 class Beneficiary(AirwallexModel):
     """Model for an Airwallex beneficiary."""
-    resource_name: str = "beneficiaries"
+    resource_name: ClassVar[str] = "beneficiaries"
     
     id: str = Field(..., description="Unique beneficiary ID")
     name: str = Field(..., description="Beneficiary name")

@@ -1,7 +1,7 @@
 """
 Models for the Airwallex Account Detail API.
 """
-from typing import Optional, List, Dict, Any, Union
+from typing import Optional, List, Dict, Any, Union, ClassVar
 from datetime import datetime
 from pydantic import Field, EmailStr
 from .base import AirwallexModel
@@ -177,7 +177,7 @@ class Requirements(AirwallexModel):
 
 class AccountDetailModel(AirwallexModel):
     """Model for an Airwallex account detail."""
-    resource_name: str = "accounts"
+    resource_name: ClassVar[str] = "accounts"
     
     account_details: Optional[AccountDetails] = Field(None, description="Account details")
     created_at: str = Field(..., description="Account creation timestamp (ISO 8601 format)")
@@ -224,7 +224,7 @@ class StoreDetails(AirwallexModel):
 
 class Amendment(AirwallexModel):
     """Model for an account amendment."""
-    resource_name: str = "account/amendments"
+    resource_name: ClassVar[str] = "account/amendments"
     
     id: str = Field(..., description="Amendment ID")
     primary_contact: Optional[PrimaryContact] = Field(None, description="Primary contact information")
@@ -241,7 +241,7 @@ class AmendmentCreateRequest(AirwallexModel):
 # Wallet Info
 class WalletInfo(AirwallexModel):
     """Model for wallet information."""
-    resource_name: str = "account/wallet_info"
+    resource_name: ClassVar[str] = "account/wallet_info"
     
     account_name: str = Field(..., description="Account name")
     account_number: str = Field(..., description="Account number")

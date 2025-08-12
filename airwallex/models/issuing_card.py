@@ -1,7 +1,7 @@
 """
 Models for the Airwallex Issuing Card API.
 """
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, ClassVar
 from datetime import datetime
 from pydantic import Field
 from .base import AirwallexModel
@@ -89,7 +89,7 @@ class CardUpdateRequest(AirwallexModel):
 
 class Card(AirwallexModel):
     """Model for an Airwallex issuing card."""
-    resource_name: str = "issuing/cards"
+    resource_name: ClassVar[str] = "issuing/cards"
     
     activate_on_issue: Optional[bool] = Field(None, description="Activate on issue")
     additional_cardholder_ids: Optional[List[str]] = Field(None, description="Additional cardholder IDs")

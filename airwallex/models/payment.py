@@ -1,7 +1,7 @@
 """
 Models for the Airwallex payment API.
 """
-from typing import Optional, List, Dict, Any, Union
+from typing import Optional, List, Dict, Any, Union, ClassVar
 from datetime import datetime
 from pydantic import Field, EmailStr
 from .base import AirwallexModel
@@ -32,7 +32,7 @@ class PaymentBeneficiary(AirwallexModel):
 
 class Payment(AirwallexModel):
     """Model for an Airwallex payment."""
-    resource_name: str = "payments"
+    resource_name: ClassVar[str] = "payments"
     
     id: str = Field(..., description="Unique payment ID")
     request_id: Optional[str] = Field(None, description="Client-generated request ID")

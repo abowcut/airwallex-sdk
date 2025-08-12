@@ -1,7 +1,7 @@
 """
 Models for the Airwallex FX API.
 """
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, ClassVar
 from datetime import datetime
 from pydantic import Field
 from .base import AirwallexModel
@@ -30,7 +30,7 @@ class FXQuote(AirwallexModel):
 
 class FXConversion(AirwallexModel):
     """Model for an FX conversion."""
-    resource_name: str = "fx/conversions"
+    resource_name: ClassVar[str] = "fx/conversions"
     
     id: str = Field(..., description="Conversion ID")
     request_id: str = Field(..., description="Client-generated request ID")

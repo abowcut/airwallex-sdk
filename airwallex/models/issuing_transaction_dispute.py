@@ -1,7 +1,7 @@
 """
 Models for the Airwallex Issuing Transaction Dispute API.
 """
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, ClassVar
 from datetime import datetime
 from pydantic import Field
 from .base import AirwallexModel
@@ -36,7 +36,7 @@ class TransactionDisputeUpdateRequest(AirwallexModel):
 
 class TransactionDispute(AirwallexModel):
     """Model for an Airwallex transaction dispute."""
-    resource_name: str = "issuing/transaction_disputes"
+    resource_name: ClassVar[str] = "issuing/transaction_disputes"
     
     amount: float = Field(..., description="Dispute amount")
     created_at: datetime = Field(..., description="Creation timestamp")

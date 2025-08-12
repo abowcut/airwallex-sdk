@@ -1,7 +1,7 @@
 """
 Models for the Airwallex Issuing Transaction API.
 """
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, ClassVar
 from datetime import datetime
 from pydantic import Field
 from .base import AirwallexModel
@@ -10,7 +10,7 @@ from .issuing_common import Merchant, RiskDetails, HasMoreResponse
 
 class Transaction(AirwallexModel):
     """Model for an Airwallex issuing transaction."""
-    resource_name: str = "issuing/transactions"
+    resource_name: ClassVar[str] = "issuing/transactions"
     
     acquiring_institution_identifier: Optional[str] = Field(None, description="Unique Identifier for acquiring institution")
     auth_code: Optional[str] = Field(None, description="Authorization Code")

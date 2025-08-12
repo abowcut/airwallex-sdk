@@ -1,7 +1,7 @@
 """
 Models for the Airwallex Issuing Cardholder API.
 """
-from typing import Optional, List, Dict, Any, Literal
+from typing import Optional, List, Dict, Any, Literal, ClassVar
 from pydantic import Field, EmailStr
 from .base import AirwallexModel
 from .issuing_common import Address, Name, Employer, HasMoreResponse
@@ -36,7 +36,7 @@ class CardholderUpdateRequest(AirwallexModel):
 
 class Cardholder(AirwallexModel):
     """Model for an Airwallex cardholder."""
-    resource_name: str = "issuing/cardholders"
+    resource_name: ClassVar[str] = "issuing/cardholders"
     
     cardholder_id: str = Field(..., description="Unique Identifier for cardholder")
     email: EmailStr = Field(..., description="Email address of the cardholder")
